@@ -1,13 +1,13 @@
-// Name Surname StudentID
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
+// Pamir Ali Koc 260ADM044
+// Resources used: Claude (Anthropic, Claude Opus 5.5), link: https://claude.ai/share/2aa9c317-8637-4cda-8427-18d43eab1d2b ; A Tour of Go (go.dev/tour); assignment text (sync.WaitGroup and strings/strconv hints). Each function says who wrote it.
 
 package main
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
-	StudentName    = "Name"
-	StudentSurname = "Surname"
-	StudentID      = "StudentID"
+	StudentName    = "PamirAli"
+	StudentSurname = "Koc"
+	StudentID      = "260ADM044"
 )
 
 // Do not import "sort" or "slices" in this file. Sorting of chunks is done by
@@ -15,9 +15,17 @@ const (
 
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
+//
+// Written by me (Pamir). AI (Claude) only gave a hint: prompt "how do I compute
+// ceil(sqrt(n)) with at least 4", answer: "start with k := 0, loop while k*k < n,
+// then use 4 if k is smaller". Link: see line 2.
+// My own idea: start the counter at 4, so no extra "at least 4" check is needed.
 func ChunkCount(n int) int {
-	// TODO
-	return 0
+	count := 4
+	for count*count < n {
+		count++
+	}
+	return count
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
