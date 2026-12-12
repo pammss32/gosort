@@ -119,6 +119,11 @@ func MergeAll(chunks [][]int) []int {
 // Written by the AI (Claude), prompt: the assignment text. Link: see line 2.
 // Uses the sync.WaitGroup example from section 6 of the assignment.
 // Every goroutine works on a different chunk, so there is no data race.
+//
+// Explained by me (Pamir): I have several pieces to sort. I give every piece to
+// a separate job so they are sorted in parallel (go func). Every job reports
+// when it is finished (wg.Done), and I wait until all pieces are finished
+// (wg.Wait).
 func SortChunks(chunks [][]int, sortFn func([]int)) {
 	var wg sync.WaitGroup
 	for _, chunk := range chunks {
