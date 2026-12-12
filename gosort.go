@@ -65,7 +65,8 @@ func SplitChunks(nums []int, k int) [][]int {
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
 //
 // Written together: the AI (Claude) gave the skeleton (result slice, the two
-// indexes i and j, and adding the rest at the end). Link: see line 2.
+// indexes i and j, and adding the rest at the end). Prompt: "do it like last
+// time, I want to do some parts myself, ask me" (in Turkish). Link: see line 2.
 // The comparison inside the loop was written by me (Pamir).
 func MergeTwo(a, b []int) []int {
 	result := make([]int, 0, len(a)+len(b))
