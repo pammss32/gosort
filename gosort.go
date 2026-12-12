@@ -124,6 +124,11 @@ func MergeAll(chunks [][]int) []int {
 // a separate job so they are sorted in parallel (go func). Every job reports
 // when it is finished (wg.Done), and I wait until all pieces are finished
 // (wg.Wait).
+// Without wg.Wait() the function could return before the sorting goroutines
+// are finished, so the caller would go on while the chunks are still being
+// sorted. There is no data race because every goroutine works on its own
+// chunk; no chunk is given to two goroutines, so they never change the same
+// numbers.
 func SortChunks(chunks [][]int, sortFn func([]int)) {
 	var wg sync.WaitGroup
 	for _, chunk := range chunks {
